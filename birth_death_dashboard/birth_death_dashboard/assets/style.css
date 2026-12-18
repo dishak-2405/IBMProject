@@ -1,0 +1,347 @@
+/* Birth & Death Rate Analytics Dashboard - Dark Navy Theme */
+
+:root {
+    --bg-main: #0B1224;
+    --bg-sidebar: #111B32;
+    --bg-card: #17233D;
+    --bg-card-hover: #1B2A4A;
+    --border-subtle: rgba(148, 163, 184, 0.16);
+    --birth-blue: #3B9BFF;
+    --death-pink: #F05273;
+    --pop-green: #25C6A0;
+    --fert-purple: #A78BFA;
+    --amber-accent: #F59E0B;
+    --text-main: #F8FAFC;
+    --text-secondary: #AAB6CC;
+}
+
+/* Global App Canvas */
+[data-testid="stAppViewContainer"] {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+}
+
+[data-testid="stHeader"] {
+    background: rgba(11, 18, 36, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+/* Hide default deploy button & footer clutter while keeping sidebar toggle accessible */
+.stDeployButton,
+[data-testid="stAppDeployButton"],
+footer {
+    display: none !important;
+}
+
+/* Main container spacing */
+.main .block-container {
+    padding-top: 1.5rem;
+    padding-bottom: 2.25rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1440px;
+}
+
+/* Sidebar Styling */
+[data-testid="stSidebar"] {
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-subtle);
+}
+
+[data-testid="stSidebar"] [data-testid="stSidebarNav"] {
+    padding-top: 0.5rem;
+}
+
+.sidebar-brand {
+    background: linear-gradient(135deg, rgba(59, 155, 255, 0.16), rgba(167, 139, 250, 0.10));
+    border: 1px solid rgba(59, 155, 255, 0.25);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    margin: 0.25rem 0 0.75rem 0;
+}
+
+.sidebar-brand-title {
+    color: var(--text-main);
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0;
+}
+
+.sidebar-brand-sub {
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+    margin-top: 0.22rem;
+    line-height: 1.35;
+}
+
+.sidebar-section-label {
+    color: var(--text-secondary);
+    font-size: 0.70rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0.85rem 0 0.45rem 0.25rem;
+}
+
+.sidebar-meta-box {
+    background-color: rgba(23, 35, 61, 0.7);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    margin-top: 0.9rem;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.sidebar-meta-box strong {
+    color: var(--text-main);
+}
+
+/* Page Header */
+.dashboard-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.dashboard-title {
+    color: var(--text-main);
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.dashboard-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin: 0.3rem 0 0 0;
+}
+
+.dashboard-badge {
+    background: rgba(59, 155, 255, 0.14);
+    border: 1px solid rgba(59, 155, 255, 0.35);
+    color: #93C5FD;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Styled Card Containers */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 14px !important;
+    padding: 0.55rem 0.75rem !important;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    border-color: rgba(59, 155, 255, 0.34) !important;
+}
+
+/* KPI Cards */
+.kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--kpi-accent, var(--birth-blue));
+    border-radius: 14px;
+    padding: 1.05rem 1.15rem;
+    height: 100%;
+    transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    box-shadow: 0 4px 16px rgba(2, 6, 23, 0.24);
+}
+
+.kpi-card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(148, 163, 184, 0.32);
+    transform: translateY(-2px);
+}
+
+.kpi-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.45rem;
+}
+
+.kpi-label {
+    color: var(--text-secondary);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+
+.kpi-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--kpi-accent, var(--birth-blue));
+    box-shadow: 0 0 8px var(--kpi-accent, var(--birth-blue));
+}
+
+.kpi-value {
+    color: var(--text-main);
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 0.35rem;
+}
+
+.kpi-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    font-size: 0.79rem;
+}
+
+.kpi-unit {
+    color: var(--text-secondary);
+}
+
+.kpi-delta {
+    font-weight: 600;
+    padding: 0.12rem 0.45rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+}
+
+.kpi-delta.positive {
+    color: #34D399;
+    background: rgba(37, 198, 160, 0.14);
+}
+
+.kpi-delta.negative {
+    color: #FB7185;
+    background: rgba(240, 82, 115, 0.14);
+}
+
+.kpi-delta.neutral {
+    color: var(--text-secondary);
+    background: rgba(148, 163, 184, 0.12);
+}
+
+/* Section Headers */
+.section-heading {
+    color: var(--text-main);
+    font-size: 1.12rem;
+    font-weight: 650;
+    margin: 1.25rem 0 0.65rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.section-caption {
+    color: var(--text-secondary);
+    font-size: 0.86rem;
+    margin: -0.35rem 0 0.85rem 0;
+}
+
+/* Insight Cards */
+.insight-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--insight-accent, var(--birth-blue));
+    border-radius: 12px;
+    padding: 0.95rem 1.05rem;
+    height: 100%;
+    transition: background-color 0.18s ease;
+}
+
+.insight-card:hover {
+    background: var(--bg-card-hover);
+}
+
+.insight-cat {
+    color: var(--insight-accent, var(--birth-blue));
+    font-size: 0.70rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.25rem;
+}
+
+.insight-title {
+    color: var(--text-main);
+    font-size: 0.95rem;
+    font-weight: 650;
+    margin-bottom: 0.35rem;
+}
+
+.insight-detail {
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    line-height: 1.48;
+}
+
+/* Stat Mini Cards (Trends & Statistics) */
+.stat-mini-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+}
+
+.stat-mini-label {
+    color: var(--text-secondary);
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+}
+
+.stat-mini-val {
+    color: var(--text-main);
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-top: 0.25rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Buttons & Inputs */
+.stButton > button,
+.stDownloadButton > button {
+    border-radius: 10px;
+    border: 1px solid rgba(59, 155, 255, 0.35);
+    background-color: rgba(23, 35, 61, 0.9);
+    color: var(--text-main);
+    font-weight: 600;
+    transition: all 0.18s ease;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    border-color: var(--birth-blue);
+    background-color: rgba(59, 155, 255, 0.18);
+    color: #FFFFFF;
+}
+
+/* Responsive adjustments for tablet and mobile */
+@media (max-width: 900px) {
+    .main .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        padding-top: 1rem;
+    }
+    .dashboard-title {
+        font-size: 1.38rem;
+    }
+    .kpi-value {
+        font-size: 1.5rem;
+    }
+}
